@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Variable Project
+        </title>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <p>Cart Quantity</p>
+        <button onclick="
+        console.log(`Cart Quantity : ${cartquantity}`);
+        ">
+            Show Quantity
+        </button>
+        <button onclick="
+        console.log(`Cart Quantity : ${cartquantity = cartquantity+1}`);
+        ">
+            Add to Cart
+        </button>
+        <button onclick="
+        console.log(`Cart Quantity : ${cartquantity = cartquantity + 2}`)
+        ">
+            +2
+        </button>
+        <button onclick="
+        console.log(`Cart Quantity : ${cartquantity = cartquantity + 3}`)
+        ">
+            +3
+        </button>
+        <button onclick="
+        console.log(`Cart Quantity : ${cartquantity=0}`)
+        ">
+            Reset Cart
+        </button>
+
+        <script>
+            let cartquantity=0;
+        </script>
+    </body>
+</html>
