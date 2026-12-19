@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darbar — Royal Kitchen</title><link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="#">👑 DARBAR</a>
+<nav><a href="#menu">Menu</a><a href="#cart">Cart <span id="cartBadge">0</span></a><a href="#orders">Orders</a></nav>
+<button id="themeBtn" aria-label="Toggle theme">◐</button></header>
+<main>
+<section class="hero"><div class="ring" aria-hidden="true"></div>
+<p class="eyebrow">Royal Kitchen • Est. for kings</p>
+<h1>Food fit for<br><em>the Darbar.</em></h1>
+<p>Slow-cooked biryanis, charcoal kebabs and palace desserts, delivered hot.</p>
+<a class="cta" href="#menu">Enter the feast ↓</a></section>
+<section id="menu"><h2>The Royal Menu</h2>
+<div class="tools"><input id="search" type="search" placeholder="Search dishes…">
+<select id="category"><option value="all">All</option><option>Biryani</option><option>Mains</option><option>Starters</option><option>Breads</option><option>Desserts</option></select>
+<label><input type="checkbox" id="vegOnly"> Veg only</label>
+<select id="sort"><option value="pop">Popular</option><option value="low">Price ↑</option><option value="high">Price ↓</option><option value="rating">Rating</option></select></div>
+<p id="resultCount"></p><div id="dishGrid" class="grid"></div></section>
+<section id="cart"><h2>Your Thali (Cart)</h2><div id="cartItems"></div>
+<div class="promo"><input id="promo" placeholder="Promo: ROYAL20"><button id="applyPromo">Apply</button></div>
+<div id="bill"></div><button id="checkoutBtn" class="cta">Proceed to checkout</button></section>
+<section id="checkout" hidden><h2>Checkout</h2><form id="checkoutForm" novalidate>
+<input name="name" placeholder="Full name" required><input name="phone" placeholder="10-digit phone" required>
+<textarea name="address" placeholder="Delivery address" required></textarea>
+<select name="slot"><option>ASAP (30–40 min)</option><option>1 hour</option><option>2 hours</option></select>
+<select name="payment"><option>UPI</option><option>Card</option><option>Cash on delivery</option></select>
+<p id="formError" class="error"></p><button class="cta">Place order</button></form></section>
+<section id="orders"><h2>Orders & Tracking</h2><div id="orderList"></div></section>
+</main><footer>Darbar — Royal Kitchen • Crown Points on every order</footer>
+<script type="module" src="js/app.js"></script></body></html>
