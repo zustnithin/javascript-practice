@@ -1,4 +1,4 @@
-import {renderMenu} from './menu.js';import {Cart} from './cart.js';
+import {renderMenu} from './menu.js';import {Cart} from './cart.js';import {wireCheckout} from './checkout.js';
 document.querySelector('#themeBtn').addEventListener('click',()=>{const r=document.documentElement;
  r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';localStorage.setItem('darbar-theme',r.dataset.theme);});
 document.documentElement.dataset.theme=localStorage.getItem('darbar-theme')||'light';
@@ -7,6 +7,7 @@ const favs=new Set(JSON.parse(localStorage.getItem('darbar-favs')||'[]'));
 const drawCart=()=>cart.render(cartItems,bill);
 let redraw=renderMenu(id=>{cart.add(id);drawCart();},id=>{favs.has(id)?favs.delete(id):favs.add(id);
  localStorage.setItem('darbar-favs',JSON.stringify([...favs]));redraw();},favs);
-applyPromo.onclick=()=>{cart.promo=promo.value;drawCart();
- if(cart.totals().promo.ok)promo.value=promo.value.toUpperCase()+' ✓';};
+applyPromo.onclick=()=>{cart.promo=promo.value;drawCart();};
+wireCheckout(cart,order=>{console.log('order',order);drawCart();
+ orderList.innerHTML='<p>👑 Order placed! Tracking arrives Day 6.</p>';});
 drawCart();
